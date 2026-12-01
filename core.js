@@ -6,7 +6,7 @@ const YEARS=[2024,2025,2026];
 let db=null,online=false;
 let inspections=[],upsTypes=[],issueTypes=[],engineers=[],production={};
 
-const PORTAL_CACHE_KEY="monthly_inspection_portal_cache_v1";
+const PORTAL_CACHE_KEY="monthly_inspection_portal_cache_v2";
 function savePortalCache(){
   try{
     localStorage.setItem(PORTAL_CACHE_KEY,JSON.stringify({
@@ -14,7 +14,7 @@ function savePortalCache(){
       historySummaries:typeof historySummaries!=="undefined"?historySummaries:[],
       historyProducts:typeof historyProducts!=="undefined"?historyProducts:[],
       historyIssues:typeof historyIssues!=="undefined"?historyIssues:[],
-      inspectionIssues:typeof inspectionIssues!=="undefined"?inspectionIssues:[]
+      inspectionIssues:typeof inspectionIssues!=="undefined"?inspectionIssues:[],inspectionRevisions
     }));
   }catch(e){}
 }
@@ -33,7 +33,7 @@ function loadPortalCache(){
     if(typeof historyProducts!=="undefined")historyProducts=c.historyProducts||[];
     if(typeof historyIssues!=="undefined")historyIssues=c.historyIssues||[];
     if(typeof inspectionIssues!=="undefined")inspectionIssues=c.inspectionIssues||[];
-    window.__portalCacheTimestamp=c.ts||0;
+    inspectionRevisions=c.inspectionRevisions||[];window.__portalCacheTimestamp=c.ts||0;
     return true;
   }catch(e){return false}
 }
@@ -192,3 +192,7 @@ function setupPWA(){
   document.querySelectorAll(".pwa-install").forEach(btn=>btn.onclick=async()=>{if(!deferredInstallPrompt)return toast("App install is available from your browser menu if already installed or the prompt is hidden.");deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;btn.hidden=true})
 }
 setupPWA();
+
+function inspectionKind(r){return ["FAT","FWT"].includes(r.inspection_type)?r.inspection_type:"Unknown";}
+function kindTotals(rows,total=qtySum(rows)){const a={FAT:0,FWT:0,Unknown:0};for(const r of rows)a[inspectionKind(r)]+=Number(r.qty)||0;a.Unknown+=Math.max(0,total-qtySum(rows));return a;}
+function monthKindTotals(m){return kindTotals(rowsForMonth(m),monthSnapshot(m).offered);}

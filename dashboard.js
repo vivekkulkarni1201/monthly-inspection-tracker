@@ -58,7 +58,7 @@ function setDashboardLoadingState(loading){
 function renderDashboard(){
   const m=currentMonthKey(),rows=rowsForMonth(m),snap=monthSnapshot(m);
   $("kpiManufactured").textContent=snap.manufactured;$("kpiOffered").textContent=snap.offered;$("kpiPlanned").textContent=snap.planned_inspections;
-  $("kpiCompleted").textContent=snap.completed;$("kpiDelayed").textContent=snap.delayed;$("kpiCancelled").textContent=snap.cancelled;$("kpiWaiver").textContent=snap.waiver;
+  $("kpiCompleted").textContent=snap.completed;$("kpiDelayed").textContent=snap.delayed;$("kpiCancelled").textContent=snap.cancelled;$("kpiWaiver").textContent=snap.waiver;if($("kpiInspectionsWithIssues"))$("kpiInspectionsWithIssues").textContent=snap.inspections_with_issues;renderKindTotals(m);
   renderHistoryBanner(snap);drawProduct(m);drawMonthly(m);drawIssues(m);renderDashboardTable(rows,snap)
 }
 function renderHistoryBanner(s){
@@ -95,10 +95,11 @@ function issueSummary(eventKey){
   const a=issuesForEvent(eventKey);return{types:a.length?a.map(x=>`${x.issue_type} ×${Math.max(1,+x.occurrence_count||1)}`).join(", "):"-",details:a.map(x=>[x.description,x.remarks].filter(Boolean).join(" — ")).filter(Boolean).join(" | ")||"-"}
 }
 function renderDashboardTable(rows,snap){
-  if(!rows.length&&snap.source==="history"){$("dashboardBody").innerHTML=`<tr><td colspan="16" style="text-align:center;padding:28px"><b>${fmtMonthKey(snap.month)}</b> is stored as consolidated historical data.</td></tr>`;return}
+  if(!rows.length&&snap.source==="history"){$("dashboardBody").innerHTML=`<tr><td colspan="17" style="text-align:center;padding:28px"><b>${fmtMonthKey(snap.month)}</b> is stored as consolidated historical data.</td></tr>`;return}
   $("dashboardBody").innerHTML=rows.length?rows.slice(0,16).map((r,i)=>{
     const k=eventKeyFor(r),rev=revisionsForEvent(k),latest=latestRevision(k),isu=issueSummary(k);
-    return `<tr><td>${i+1}</td><td>${r.customer_project||""}</td><td>${r.qty||1}</td><td>${r.kva_rating||""}</td><td>${r.ups_type||""}</td><td>${engineerDisplay(r)}</td><td>${fmtDate(r.planned_date)}</td><td>${fmtDate(latest?.revised_date)}</td><td>${rev.length}</td><td>${fmtDate(r.actual_date)}</td><td>${eventDelayDays(k,[r])}</td><td><span class="status st-${r.status||"Planned"}">${r.status||"Planned"}</span></td><td>${isu.types}</td><td>${isu.details}</td><td>${r.remarks||"-"}</td><td><a class="mini-action" href="register.html?edit=${r.id}">✎</a></td></tr>`
-  }).join(""):`<tr><td colspan="16" style="text-align:center;padding:28px">No records for this month.</td></tr>`
+    return `<tr><td>${i+1}</td><td>${r.customer_project||""}</td><td>${r.qty||1}</td><td>${inspectionKind(r)}</td><td>${r.kva_rating||""}</td><td>${r.ups_type||""}</td><td>${engineerDisplay(r)}</td><td>${fmtDate(r.planned_date)}</td><td>${fmtDate(latest?.revised_date)}</td><td>${rev.length}</td><td>${fmtDate(r.actual_date)}</td><td>${eventDelayDays(k,[r])}</td><td><span class="status st-${r.status||"Planned"}">${r.status||"Planned"}</span></td><td>${isu.types}</td><td>${isu.details}</td><td>${r.remarks||"-"}</td><td><a class="mini-action" href="register.html?edit=${r.id}">✎</a></td></tr>`
+  }).join(""):`<tr><td colspan="17" style="text-align:center;padding:28px">No records for this month.</td></tr>`
 }
+function renderKindTotals(m){const a=monthKindTotals(m),n=a.FAT+a.FWT+a.Unknown;[["fatQty","FAT"],["fwtQty","FWT"],["unknownQty","Unknown"]].forEach(([id,k])=>{$(id).textContent=`${a[k]} (${n?(100*a[k]/n).toFixed(1):0}%)`});$("kindBar").innerHTML=["FAT","FWT","Unknown"].map((k,i)=>`<span style="width:${n?100*a[k]/n:0}%;background:${["#239cff","#20b88b","#8296ab"][i]}"></span>`).join("");}
 bootDashboard();

@@ -39,7 +39,7 @@
 </header>
 <main>
 <section class="filterbar">
-  <select id="filterType"><option value="">All UPS Types</option></select>
+  <select id="filterKind"><option value="">All Inspection Types</option><option>FAT</option><option>FWT</option><option value="Unknown">Not classified</option></select><select id="filterType"><option value="">All UPS Types</option></select>
   <select id="filterStatus"><option value="">All Status</option><option>Completed</option><option>Cancelled</option><option>Waiver</option><option>Planned</option><option value="__DELAYED__">Delayed / Revised</option></select>
   <select id="filterIssue"><option value="">All Issue Types</option></select>
   <input id="searchBox" placeholder="Search customer, engineer, issue...">
@@ -48,7 +48,7 @@
 <section class="table-card">
 <div class="table-head"><div><h3>Inspection Records</h3><p>Cancelled is red, waiver is purple, delay is amber.</p></div><button id="btnAdd2" class="btn btn-primary btn-sm">＋ Add Entry</button></div>
 <div class="table-wrap"><table><thead><tr>
-<th>#</th><th>Customer / Project</th><th>Qty</th><th>kVA</th><th>Type</th><th>Inspection Given By</th><th>Planned Date</th>
+<th>#</th><th>Customer / Project</th><th>Qty</th><th>Inspection Type</th><th>kVA</th><th>Type</th><th>Inspection Given By</th><th>Planned Date</th>
 <th>Latest Revised Date</th><th>Revision Count</th><th>Revision Reasons</th><th>Actual Inspection Date</th>
 <th>Days / Delay</th><th>Status</th><th>Issues</th><th>Issue Details</th><th>Remarks</th><th>Actions</th>
 </tr></thead><tbody id="inspectionBody"></tbody></table></div>
@@ -61,7 +61,7 @@
 <div class="dialog-head"><div><h2 id="entryTitle">Add Inspection Entry</h2><p>Planning, actual inspection and issue details.</p></div><button class="close" value="cancel">×</button></div>
 <input id="entryId" type="hidden"><input id="eventKey" type="hidden"><div class="form-grid">
 <label>Customer / Project<input id="customer"></label><label>SO No<input id="soNo"></label>
-<label>Qty<input id="qty" type="number" min="1" value="1"></label><label>kVA Rating<input id="kva" type="number" min="1"></label>
+<label>Inspection Type<select id="inspectionKind"><option value="">Not classified</option><option>FAT</option><option>FWT</option></select></label><label>UPS Quantity (editable)<input id="qty" type="number" min="1" step="1" value="1"></label><div class="span2" id="qtyHistory" style="font-size:12px;color:#a9bfd3"></div><label>kVA Rating<input id="kva" type="number" min="1"></label>
 <label>UPS Type<select id="upsType"></select></label><label>Inspection Engineer 1<select id="engineer"></select></label>
 <label>Inspection Engineer 2<select id="engineer2"></select></label>
 <label>Planned Inspection Date<input id="plannedDate" type="date"></label><label>Actual Inspection Date<input id="actualDate" type="date"></label>

@@ -8,7 +8,8 @@ async function bootYearly(){
 function renderYearly(){
   const year=+$("yearPicker").value,s=yearlySnapshots(year),tot=k=>s.reduce((a,x)=>a+(+x[k]||0),0);
   $("yearManufactured").textContent=tot("manufactured");$("yearOffered").textContent=tot("offered");$("yearPlanned").textContent=tot("planned_inspections");$("yearCompleted").textContent=tot("completed");$("yearDelayed").textContent=tot("delayed");$("yearRevisions").textContent=tot("revisions");$("yearCancelled").textContent=tot("cancelled");$("yearWaiver").textContent=tot("waiver");$("yearIssueInspections").textContent=tot("inspections_with_issues");$("yearIssues").textContent=tot("issue_incidents");$("yearPill").textContent=year;
-  $("yearSummaryBody").innerHTML=s.map((x,i)=>`<tr><td>${MONTHS[i]}</td><td>${x.manufactured}</td><td>${x.offered}</td><td>${x.planned_inspections}</td><td>${x.completed}</td><td>${x.delayed}</td><td>${x.revisions}</td><td>${x.cancelled}</td><td>${x.waiver}</td><td>${x.inspections_with_issues}</td><td>${x.issue_incidents}</td></tr>`).join("");
+  const kinds=s.map(x=>monthKindTotals(x.month));for(const [id,k] of [["yearFat","FAT"],["yearFwt","FWT"],["yearUnknown","Unknown"]])$(id).textContent=kinds.reduce((n,x)=>n+x[k],0);
+  $("yearSummaryBody").innerHTML=s.map((x,i)=>`<tr><td>${MONTHS[i]}</td><td>${x.manufactured}</td><td>${x.offered}</td><td>${kinds[i].FAT}</td><td>${kinds[i].FWT}</td><td>${kinds[i].Unknown}</td><td>${x.planned_inspections}</td><td>${x.completed}</td><td>${x.delayed}</td><td>${x.revisions}</td><td>${x.cancelled}</td><td>${x.waiver}</td><td>${x.inspections_with_issues}</td><td>${x.issue_incidents}</td></tr>`).join("");
   drawYearTrend(s);drawYearStatus(s)
 }
 function drawYearTrend(s){

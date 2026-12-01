@@ -1146,3 +1146,5 @@ dialog::backdrop{background:#02070cbf;backdrop-filter:blur(4px)}
   background-size:220% 100%;animation:portalShimmer 1.2s linear infinite;z-index:8;pointer-events:none
 }
 @keyframes portalShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.kind-panel{padding:14px;margin-top:12px}.kind-panel h3{margin:0 0 12px}.kind-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kind-grid>div{padding:12px;border:1px solid #289ada;border-radius:10px;background:#0c2940;min-width:0}.kind-grid>div:nth-child(2){border-color:#20b88b}.kind-grid>div:nth-child(3){border-color:#8296ab}.kind-grid small,.kind-grid strong{display:block}.kind-grid strong{font-size:24px;margin-top:6px}.kind-bar{display:flex;height:12px;overflow:hidden;border-radius:12px;background:#183449;margin-top:12px}.kind-bar span{height:100%}.filterbar>*{min-width:0;max-width:100%}@media(max-width:720px){.kind-grid{grid-template-columns:1fr}.kind-grid strong{font-size:20px}}
